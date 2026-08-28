@@ -1,51 +1,38 @@
 # LLM Chat Switcher
 
-A browser extension for moving a conversation between LLM chat platforms without
-retyping it, and for jumping between the same set of platforms from one popup.
+A browser extension that carries a conversation between LLM chat platforms and switches
+between them from a single popup.
 
-## Why it is built this way
+## Configuration
 
-Supporting N platforms normally means editing N places every time one of them changes a
-URL: the manifest's `content_scripts` matches, the runtime domain matcher, and the popup
-list. This extension keeps **one platform definition** and derives all three from it.
+All platform definitions live in one place. `config.js` holds the URL patterns and content
+script paths used at build time, `config-loader.js` exposes the same definitions to the
+runtime for domain matching, and `build-manifest.js` generates `manifest.json` from
+`config.js`. Adding or changing a platform means editing the config; the manifest, the
+runtime matcher and the popup list all derive from it.
 
-```
-config.js  (build-time)          config-loader.js  (runtime)
-  platform definitions             same definitions
-  URL patterns                     domain matching
-  content script paths             helper functions
-       |                                  |
-       v                                  v
- build-manifest.js                     popup.js
-       |
-       v
-  manifest.json  (generated, not hand-edited)
-```
-
-Adding a platform is a config edit. Nothing else changes.
-
-## Layout
+## Files
 
 | Path | Role |
 |---|---|
-| `config.js` | Build-time platform definitions - the single source of truth |
-| `config-loader.js` | Runtime view of the same definitions |
-| `build-manifest.js` | Generates `manifest.json` from `config.js` |
+| `config.js` | Platform definitions used at build time |
+| `config-loader.js` | Same definitions at runtime |
+| `build-manifest.js` | Generates `manifest.json` |
 | `background.js` | Service worker: tab routing and message passing |
 | `content-scripts/` | Per-platform DOM extraction and injection |
-| `popup.html` / `popup.js` | Switcher UI |
+| `popup.html`, `popup.js` | Switcher UI |
 
-## Install (development)
+## Install for development
 
 ```bash
 npm install
 npm run build          # regenerates manifest.json from config.js
 ```
 
-Then load the folder as an unpacked extension at `chrome://extensions`
-(Developer mode on -> Load unpacked).
+Then open `chrome://extensions`, enable Developer mode, and load the folder as an unpacked
+extension.
 
-## Further reading
+## Additional documentation
 
 `ARCHITECTURE.md`, `ADDING-PLATFORMS.md`, `CHAT-SWITCHING.md`, `ROLE-DETECTION.md`,
 `TESTING.md`, `TROUBLESHOOTING.md`.
