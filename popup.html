@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Chat Switcher</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LLM Chat Switcher</h1>
+      <p class="subtitle">Extract and structure your AI conversations</p>
+    </header>
+
+    <main>
+      <div class="status" id="status">
+        <span class="status-indicator" id="statusIndicator"></span>
+        <span class="status-text" id="statusText">Ready</span>
+      </div>
+
+      <div class="actions">
+        <button id="extractBtn" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+            <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+          </svg>
+          Extract Chat
+        </button>
+
+        <button id="copyBtn" class="btn btn-secondary" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M13 0H6a2 2 0 0 0-2 2 2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm0 13V4a2 2 0 0 0-2-2H5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1zM3 4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4z"/>
+          </svg>
+          Copy JSON
+        </button>
+      </div>
+
+      <div class="info" id="info" style="display: none;">
+        <div class="info-item">
+          <span class="info-label">Source:</span>
+          <span class="info-value" id="infoSource">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Messages:</span>
+          <span class="info-value" id="infoMessages">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Timestamp:</span>
+          <span class="info-value" id="infoTimestamp">-</span>
+        </div>
+      </div>
+
+      <!-- Chat Switcher Section -->
+      <div class="switcher" id="switcher" style="display: none;">
+        <div class="switcher-header">
+          <h3>Switch to Another LLM</h3>
+          <p class="switcher-subtitle">Continue this conversation on a different platform</p>
+        </div>
+
+        <div class="platform-selector">
+          <label for="targetPlatform">Choose platform:</label>
+          <select id="targetPlatform" class="platform-select">
+            <option value="">Select a platform...</option>
+            <option value="chatgpt">ChatGPT</option>
+            <option value="claude">Claude</option>
+            <option value="gemini">Gemini</option>
+          </select>
+        </div>
+
+        <button id="switchBtn" class="btn btn-switch" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 6.293V.5A.5.5 0 0 1 8 0z"/>
+            <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" opacity="0.3"/>
+          </svg>
+          Switch Chat
+        </button>
+      </div>
+
+      <div class="preview" id="preview" style="display: none;">
+        <div class="preview-header">
+          <h3>JSON Preview</h3>
+          <button id="togglePreview" class="btn-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+              <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+            </svg>
+          </button>
+        </div>
+        <pre id="previewContent"></pre>
+      </div>
+    </main>
+
+    <footer>
+      <p class="footer-text">v1.0.0</p>
+    </footer>
+  </div>
+
+  <script src="config-loader.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

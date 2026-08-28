@@ -1,0 +1,26 @@
+{
+  "name": "llm-chat-switcher",
+  "version": "1.0.0",
+  "description": "Browser extension to extract and structure chat conversations from LLMs",
+  "scripts": {
+    "build": "node build-manifest.js",
+    "rebuild": "node build-manifest.js",
+    "test": "node tests/test_chatgpt_extractor.js"
+  },
+  "keywords": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "llm",
+    "browser-extension",
+    "chat-export"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^21.1.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
